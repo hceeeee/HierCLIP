@@ -1,0 +1,2 @@
+2025-11-10 15:03:13,286 - INFO - Starting training run
+2025-11-10 15:03:13,289 - INFO - Adaptive weighting parameters: alpha_weight=3.000, beta=0.800, warmup_epochs=3, levels=2; alpha_loss=3.000

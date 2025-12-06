@@ -1,0 +1,10 @@
+torch==1.13.1
+torchvision==0.14.1
+dgl==1.1.2+cu116 # pip install dgl==1.1.2 -f https://data.dgl.ai/wheels/cu116/repo.html
+numpy==1.23
+PyYAML==6.0.2
+tqdm==4.64
+pillow==9.3.0
+ftfy==6.1
+regex==2022.9.13
+learn2learn==0.2.0

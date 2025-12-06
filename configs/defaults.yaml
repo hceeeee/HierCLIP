@@ -1,0 +1,61 @@
+seed: 0
+device: cuda
+
+dataset:
+  name: cifar100
+  root: ./data
+  image_size: 224
+  resize_size: 256
+  mean: [0.5071, 0.4867, 0.4408]
+  std: [0.2675, 0.2565, 0.2761]
+  batch_size: 128
+  num_workers: 4
+  download: false
+  val_split: 0.1
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2
+
+model:
+  clip_backbone: ViT-B/16
+  use_clip_preprocess: true
+  aggregator:
+    hidden_dim: 512
+    layers: 2
+    heads: 4
+    dropout: 0.1
+    activation: elu
+  adaptive_weight:
+    warmup_epochs: 5
+  tree_weight:
+    enable: false
+    use_for_inference: false
+    alpha: 1.0
+    beta: 0.5
+    mu: 1.0
+    nu: 0.5
+    delta: 0.1
+    zeta: 0.1
+    metric_ema: 0.7
+    ce_ema: 0.7
+    normalize: none
+    class_freq_path: null
+    freq_smoothing: 1.0e-6
+
+optimizer:
+  lr: 5.0e-05
+  weight_decay: 0.01
+  betas: [0.9, 0.98]
+
+training:
+  epochs: 30
+  log_interval: 50
+  eval_interval: 1
+  output_dir: outputs/cifar100
+
+loss:
+  lambda_hier: 0.25
+
+inference:
+  beam_size: null
+  # [MODIFIED FOR GLOBAL PATH LOG SCORING] Log-probability scoring is enforced; legacy use_log_prob flag removed.
